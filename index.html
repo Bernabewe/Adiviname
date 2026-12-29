@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f97316">
+<title>Adivíname</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-clouds" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<header class="topbar">
+  <button id="btnHome" class="logo" type="button" aria-label="Ir al inicio">Adivíname<span class="bulb">💡</span></button>
+  <div id="connBadge" class="conn-badge hidden"></div>
+</header>
+
+<main id="app">
+  <!-- INICIO -->
+  <section id="viewHome" class="view">
+    <div class="hero">
+      <h1 class="hero-logo">Adivíname<span class="bulb">💡</span></h1>
+      <p class="hero-sub">10 posibles palabras ¡para descubrir un pensamiento!</p>
+      <p class="hero-meta">3–6 jugadores · Edad 7+ · 200 caras · 400 temas</p>
+    </div>
+    <div class="menu-cards">
+      <button id="btnModeFull" class="menu-card menu-full" type="button">
+        <span class="menu-icon">🎲</span>
+        <span class="menu-title">Juego completo</span>
+        <span class="menu-desc">Tablero, peones, Pensador, palabra secreta y número mágico. En un solo celular o en varios conectados.</span>
+      </button>
+      <button id="btnModeCards" class="menu-card menu-cards-only" type="button">
+        <span class="menu-icon">🃏</span>
+        <span class="menu-title">Solo cartas</span>
+        <span class="menu-desc">Para jugar con tu tablero físico: baraja y ve sacando cartas poco a poco.</span>
+      </button>
+    </div>
+    <details class="rules-box">
+      <summary>Cómo se juega</summary>
+      <ol>
+        <li>El <strong>Pensador</strong> saca una carta y elige uno de los 2 temas: azul (adulto) o amarillo (infantil), y lo lee en voz alta.</li>
+        <li>Tiene <strong>30 segundos</strong> para pensar una palabra de ese tema que no se adivine en las primeras 3 respuestas, pero sí antes de la décima. La escribe en secreto junto con su <strong>número mágico</strong> (del 4 al 10).</li>
+        <li>Los demás proponen palabras por turnos, en sentido de las manecillas del reloj empezando por el jugador a la izquierda del Pensador. Hay máximo <strong>10 respuestas</strong>.</li>
+        <li>Al terminar se revela la palabra: si nadie adivinó, todos menos el Pensador avanzan 1; si se adivinó en 1–3 respuestas, quien adivinó avanza 2; en 4–10, quien adivinó y el Pensador avanzan 1; y si fue justo en el número mágico, quien adivinó avanza 1 y el Pensador 2.</li>
+        <li>Gana quien llegue primero a <strong>FINAL</strong>: el “Maestro Pensador”.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- SOLO CARTAS -->
+  <section id="viewCards" class="view hidden">
+    <div class="section-head">
+      <h2>Solo cartas</h2>
+      <p id="cardsCounter" class="counter"></p>
+    </div>
+    <div id="soloCard" class="game-card"></div>
+    <div class="btn-row">
+      <button id="btnPrevCard" class="btn btn-secondary" type="button">← Anterior</button>
+      <button id="btnNextCard" class="btn btn-primary" type="button">Siguiente carta →</button>
+    </div>
+    <div class="btn-row">
+      <button id="btnShuffleCards" class="btn btn-shuffle" type="button">🔀 Barajar desde cero</button>
+    </div>
+    <p class="hint">Azul = nivel adulto · Amarillo = nivel infantil. Tu avance se guarda en este dispositivo.</p>
+  </section>
+
+  <!-- JUEGO COMPLETO: CONFIGURACIÓN -->
+  <section id="viewSetup" class="view hidden">
+    <div class="section-head"><h2>Juego completo</h2></div>
+
+    <div class="panel" id="multiPanel">
+      <h3>📱 Varios celulares (opcional)</h3>
+      <p class="hint">Crea una sala y comparte el código o el enlace. Todos verán el mismo tablero y podrán participar desde su celular. La palabra secreta solo la ve el Pensador.</p>
+      <div class="btn-row">
+        <button id="btnCreateRoom" class="btn btn-primary" type="button">Crear sala</button>
+      </div>
+      <div class="join-row">
+        <input id="joinCode" type="text" maxlength="5" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters">
+        <button id="btnJoinRoom" class="btn btn-secondary" type="button">Unirme</button>
+      </div>
+      <p id="roomInfo" class="room-info hidden"></p>
+      <div class="btn-row hidden" id="roomActions">
+        <button id="btnCopyLink" class="btn btn-secondary" type="button">Copiar enlace de la sala</button>
+        <button id="btnLeaveRoom" class="btn btn-ghost" type="button">Salir de la sala</button>
+      </div>
+    </div>
+
+    <div class="panel" id="setupPanel">
+      <h3>Jugadores (3 a 6)</h3>
+      <div id="playerInputs"></div>
+      <div class="btn-row">
+        <button id="btnAddPlayer" class="btn btn-secondary" type="button">+ Agregar jugador</button>
+        <button id="btnRemovePlayer" class="btn btn-ghost" type="button">− Quitar</button>
+      </div>
+      <button id="btnStartGame" class="btn btn-primary btn-big" type="button">¡A jugar!</button>
+      <button id="btnResumeGame" class="btn btn-shuffle btn-big hidden" type="button">Continuar partida guardada</button>
+      <p class="hint" id="setupHint">El jugador más joven empieza siendo el Pensador. El orden de la lista es el orden alrededor de la mesa.</p>
+    </div>
+  </section>
+
+  <!-- JUEGO COMPLETO: PARTIDA -->
+  <section id="viewGame" class="view hidden">
+    <div id="boardWrap" class="panel board-panel">
+      <div id="board" class="board"></div>
+      <div id="playerChips" class="player-chips"></div>
+    </div>
+    <div id="roundPanel" class="panel"></div>
+    <div class="btn-row">
+      <button id="btnEndGame" class="btn btn-ghost" type="button">Terminar partida</button>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">Adivíname · Hecho para jugar en familia</footer>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
